@@ -1,0 +1,1 @@
+ALTER TABLE public.evolutions ADD COLUMN generated_evolution_text text;

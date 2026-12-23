@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 15% 20%;
+
+    --card: 220 10% 95%;
+    --card-foreground: 220 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
+
+    --primary: 152 100% 50%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 10% 92%;
+    --secondary-foreground: 220 15% 30%;
+
+    --muted: 220 10% 90%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 152 100% 50%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 10% 88%;
+    --input: 220 10% 88%;
+    --ring: 152 100% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 15% 30%;
+    --sidebar-primary: 152 100% 50%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 220 10% 95%;
+    --sidebar-accent-foreground: 220 15% 30%;
+    --sidebar-border: 220 10% 90%;
+    --sidebar-ring: 152 100% 50%;
+
+    /* Custom tokens */
+    --neon-glow: 0 0 20px hsl(152 100% 50% / 0.3);
+    --neon-glow-strong: 0 0 30px hsl(152 100% 50% / 0.5);
+    --surface-glass: 220 10% 96%;
+    --surface-elevated: 0 0% 100%;
+    --success: 152 70% 40%;
+    --warning: 38 92% 50%;
+    --info: 210 100% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  .neon-glow {
+    box-shadow: var(--neon-glow);
+  }
+  .neon-glow-strong {
+    box-shadow: var(--neon-glow-strong);
+  }
+  .glass-surface {
+    @apply bg-card border border-border/60 shadow-sm;
+  }
+  .text-gradient-neon {
+    @apply bg-gradient-to-r from-primary to-emerald-300 bg-clip-text text-transparent;
+  }
+}
