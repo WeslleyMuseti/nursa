@@ -9,6 +9,7 @@ import {
 import { Brain, Footprints, UtensilsCrossed, Droplet, Bandage, Toilet, Heart, Candy, Activity, Wind, Thermometer, Frown, Copy, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LineChart, Line, ResponsiveContainer, YAxis } from 'recharts';
+import { toast } from 'sonner';
 
 // ============ Smart Banner ============
 export function SmartBannerView({ shifts }: { shifts: Shift[] }) {
@@ -190,12 +191,13 @@ export function EvolutionStructured({ patient, shift }: { patient: Patient; shif
 
   const handleCopy = async () => {
     const text = shift.generatedEvolutionText || sections.map(s => `${s.title.toUpperCase()}\n${s.content}`).join('\n\n');
-    try { await navigator.clipboard.writeText(text); } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); document.body.removeChild(ta);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error('Não foi possível copiar automaticamente. Selecione o texto manualmente.');
     }
-    setCopied(true); setTimeout(() => setCopied(false), 2000);
   };
 
   return (

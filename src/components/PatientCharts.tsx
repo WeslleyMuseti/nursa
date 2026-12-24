@@ -1,6 +1,6 @@
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Legend, Dot,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Legend,
 } from 'recharts';
 
 interface SingleValue { data: string; valor: number }
@@ -10,7 +10,7 @@ export interface PatientChartData {
   hidratação: SingleValue[];
   glicemia: SingleValue[];
   pressão: PressureValue[];
-  hemoglobina: SingleValue[];
+  saturação: SingleValue[];
 }
 
 interface ChartCardProps {
@@ -35,7 +35,7 @@ const PatientCharts = ({ dados }: PatientChartsProps) => {
   return (
     <ScrollArea className="h-[calc(100vh-220px)]">
       <div className="flex flex-col gap-5 pb-6">
-        {/* Hidratação */}
+        {/* Hidratação (dados reais de nursaScore.hydrationMl) */}
         <ChartCard title="Hidratação" unit="ml">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={dados.hidratação}>
@@ -73,14 +73,14 @@ const PatientCharts = ({ dados }: PatientChartsProps) => {
           </ResponsiveContainer>
         </ChartCard>
 
-        {/* Hemoglobina */}
-        <ChartCard title="Hemoglobina" unit="g/dL">
+        {/* Saturação SpO2 (dados reais de spo2) */}
+        <ChartCard title="Saturação (SpO₂)" unit="%">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={dados.hemoglobina}>
+            <LineChart data={dados.saturação}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
               <XAxis dataKey="data" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
-              <YAxis tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" domain={['auto', 'auto']} />
-              <Line type="monotone" dataKey="valor" stroke="#800080" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 5 }} />
+              <YAxis tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" domain={[70, 100]} />
+              <Line type="monotone" dataKey="valor" stroke="#3b82f6" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 5 }} />
             </LineChart>
           </ResponsiveContainer>
         </ChartCard>
